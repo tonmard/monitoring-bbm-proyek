@@ -7,7 +7,7 @@
     <meta name="application-name" content="BBM Proyek TMLEnergy">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BBM Proyek">
     <meta name="theme-color" content="#0F172A">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cpath d='M24 54 L48 68 L44 74 L20 58 Z' fill='%23DC2626'/%3E%3Cpath d='M48 68 C58 46 74 30 96 22 C86 42 68 60 46 75 Z' fill='%23DC2626'/%3E%3Ctext x='60' y='96' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='17' fill='%230F172A'%3ETMLEnergy%3C/text%3E%3C/svg%3E">
@@ -26,8 +26,8 @@
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     boxShadow: {
-                        'card': '0 1px 2px 0 rgba(15, 23, 42, 0.03), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
-                        'float': '0 12px 32px -8px rgba(15, 23, 42, 0.14)',
+                        'card': '0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 8px 20px -4px rgba(15, 23, 42, 0.06)',
+                        'float': '0 14px 36px -8px rgba(15, 23, 42, 0.22)',
                     }
                 }
             }
@@ -36,7 +36,11 @@
     <style>
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #F8FAFC;
+            background-color: #EBF0F6;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.07) 0px, transparent 48%),
+                radial-gradient(at 100% 0%, rgba(220, 38, 38, 0.05) 0px, transparent 42%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.06) 0px, transparent 50%);
             color: #0F172A;
             -webkit-font-smoothing: antialiased;
         }
@@ -54,28 +58,21 @@
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
-        .pb-safe-mobile {
-            padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
-        }
-        @media (min-width: 768px) {
-            .pb-safe-mobile {
-                padding-bottom: 0;
-            }
-        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 overflow-x-hidden pb-safe-mobile">
+<body class="min-h-screen flex flex-col text-slate-900 overflow-x-hidden">
 
     <!-- Toast Notifications -->
     <div id="toastContainer" class="fixed bottom-20 md:bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-    <!-- TOP HEADER (NON-STICKY ON ALL VIEWPORTS SO IT SCROLLS OUT OF VIEW CLEANLY) -->
-    <header id="topSection" class="relative z-20 bg-white border-b border-slate-200/90 shadow-2xs" style="position: relative !important;">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
+    <!-- TOP EXECUTIVE HEADER (NON-STICKY ON ALL VIEWPORTS SO IT SCROLLS CLEANLY) -->
+    <header id="topSection" class="relative z-20 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white border-b border-slate-800 shadow-md" style="position: relative !important;">
+        <div class="h-1 w-full bg-gradient-to-r from-red-600 via-indigo-500 to-emerald-500"></div>
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
                 <!-- Brand + Title + Status Pills -->
-                <div class="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
-                    <div class="h-10 sm:h-11 px-2 sm:px-2.5 rounded-xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-center shrink-0">
+                <div class="flex items-start sm:items-center gap-3 min-w-0">
+                    <div class="h-11 sm:h-12 px-2.5 sm:px-3 rounded-xl bg-white shadow-sm border border-white/20 flex items-center justify-center shrink-0">
                         <div class="inline-flex items-center gap-1.5 sm:gap-2 select-none shrink-0" aria-label="TMLEnergy Solar Energy Solution">
                             <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8 25L27 36L24.5 40.5L5.5 28L8 25Z" fill="#DC2626"/>
@@ -88,74 +85,76 @@
                         </div>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 leading-snug">
-                            Dashboard Monitoring BBM Proyek
-                        </h1>
-                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                            <button type="button" onclick="openGasConfigModal()" id="connectionBadgeBtn" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer whitespace-nowrap">
-                                <span id="connectionBadgeDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                        <div class="flex items-center gap-2">
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30">
+                                Fleet &amp; Fuel Control
+                            </span>
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+                                Dashboard Monitoring BBM Proyek
+                            </h1>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                            <button type="button" onclick="openGasConfigModal()" id="connectionBadgeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25 transition cursor-pointer whitespace-nowrap">
+                                <span id="connectionBadgeDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                                 <span id="connectionBadgeText">Terhubung ke Google Sheets</span>
                             </button>
-                            <button type="button" onclick="openAdminAuthModal()" id="adminRoleBadgeBtn" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70 transition cursor-pointer whitespace-nowrap">
-                                <i data-lucide="shield" class="w-3 h-3 text-slate-500"></i>
+                            <button type="button" onclick="openAdminAuthModal()" id="adminRoleBadgeBtn" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition cursor-pointer whitespace-nowrap">
+                                <i data-lucide="shield" class="w-3 h-3 text-indigo-300"></i>
                                 <span id="adminRoleBadgeText">Mode Lapangan</span>
                             </button>
-                            <button type="button" id="retryQueueBadgeBtn" onclick="flushRetryQueue(true)" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition cursor-pointer whitespace-nowrap" title="Klik untuk mengirim ulang antrean tertunda">
-                                <i data-lucide="clock" class="w-3 h-3 text-amber-700"></i>
+                            <button type="button" id="retryQueueBadgeBtn" onclick="flushRetryQueue(true)" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 transition cursor-pointer whitespace-nowrap" title="Klik untuk mengirim ulang antrean tertunda">
+                                <i data-lucide="clock" class="w-3 h-3 text-amber-300"></i>
                                 <span id="retryQueueCountText">0 Antrean</span>
                             </button>
                         </div>
-                        <p class="hidden sm:block text-xs text-slate-500 truncate mt-1">
-                            • 26PE110.1 Project Akartha Golf (BTE, TSE)
-                        </p>
                     </div>
                 </div>
 
                 <!-- Action Toolbar -->
                 <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
-                    <div class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2">
-                        <button type="button" onclick="openFuelLogModal()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer shadow-xs">
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2">
+                        <button type="button" onclick="openFuelLogModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-400 hover:to-blue-500 text-white transition cursor-pointer shadow-sm">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>Catat Pengisian</span>
                         </button>
 
-                        <button type="button" onclick="openWhatsAppReportModal()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+                        <button type="button" onclick="openWhatsAppReportModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white transition cursor-pointer shadow-sm">
                             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                             <span>Laporan WA</span>
                         </button>
                     </div>
 
                     <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2">
-                        <div class="inline-flex items-center bg-slate-100 px-2 py-1 rounded-xl border border-slate-200/80 flex-1 sm:flex-initial min-w-0">
-                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500 mr-1.5 shrink-0"></i>
-                            <select id="periodFilterSelect" onchange="handlePeriodChange()" aria-label="Filter Periode" class="w-full bg-transparent text-xs font-semibold text-slate-700 py-0.5 focus:outline-none cursor-pointer truncate">
-                                <option value="ALL">Semua Data</option>
-                                <option value="7D">7 Hari Terakhir</option>
-                                <option value="30D">30 Hari Terakhir</option>
-                                <option value="THIS_MONTH">Bulan Ini</option>
+                        <div class="inline-flex items-center bg-white/10 px-2.5 py-1.5 rounded-xl border border-white/15 flex-1 sm:flex-initial min-w-0">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-300 mr-1.5 shrink-0"></i>
+                            <select id="periodFilterSelect" onchange="handlePeriodChange()" aria-label="Filter Periode" class="w-full bg-transparent text-xs font-semibold text-white py-0.5 focus:outline-none cursor-pointer truncate">
+                                <option value="ALL" class="text-slate-900">Semua Data</option>
+                                <option value="7D" class="text-slate-900">7 Hari Terakhir</option>
+                                <option value="30D" class="text-slate-900">30 Hari Terakhir</option>
+                                <option value="THIS_MONTH" class="text-slate-900">Bulan Ini</option>
                             </select>
                         </div>
 
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" id="syncNowBtn" onclick="syncFromGas(true)" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer" title="Sinkronkan Data">
+                            <button type="button" id="syncNowBtn" onclick="syncFromGas(true)" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-emerald-300 border border-white/15 transition cursor-pointer" title="Sinkronkan Data">
                                 <i data-lucide="refresh-cw" id="syncNowIcon" class="w-3.5 h-3.5"></i>
                                 <span class="hidden sm:inline">Sync</span>
                             </button>
 
-                            <button type="button" onclick="runAdminGuardedAction(() => openFuelPricesModal(), 'Mengubah Master Harga BBM / Liter')" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer" title="Pengaturan Harga BBM">
-                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-slate-400"></i>
-                                <i data-lucide="tag" class="w-3.5 h-3.5 text-amber-600"></i>
+                            <button type="button" onclick="runAdminGuardedAction(() => openFuelPricesModal(), 'Mengubah Master Harga BBM / Liter')" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-amber-200 border border-white/15 transition cursor-pointer" title="Pengaturan Harga BBM">
+                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-slate-300"></i>
+                                <i data-lucide="tag" class="w-3.5 h-3.5 text-amber-400"></i>
                                 <span>Harga BBM</span>
                             </button>
 
-                            <button type="button" onclick="openGasConfigModal()" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer" title="Pengaturan Koneksi GAS">
-                                <i data-lucide="sheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <button type="button" onclick="openGasConfigModal()" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition cursor-pointer" title="Pengaturan Koneksi GAS">
+                                <i data-lucide="sheet" class="w-3.5 h-3.5 text-emerald-400"></i>
                                 <span class="hidden xl:inline">Koneksi GAS</span>
                             </button>
 
-                            <button type="button" onclick="runAdminGuardedAction(() => openNewUnitModal(), 'Menambah Unit Armada Baru')" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer">
-                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-slate-400"></i>
-                                <i data-lucide="truck" class="w-3.5 h-3.5 text-slate-500"></i>
+                            <button type="button" onclick="runAdminGuardedAction(() => openNewUnitModal(), 'Menambah Unit Armada Baru')" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition cursor-pointer">
+                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-slate-300"></i>
+                                <i data-lucide="truck" class="w-3.5 h-3.5 text-indigo-300"></i>
                                 <span>+ Unit</span>
                             </button>
                         </div>
@@ -171,141 +170,155 @@
         <!-- DUAL BUDGET & TALANGAN REIMBURSE -->
         <section id="budgetSection" aria-label="Anggaran dan Reimburse Talangan" class="space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">
-                    Struktur Anggaran &amp; Deposit BBM (Per Liter)
-                </h2>
-                <p id="periodRangeCaption" class="text-xs font-medium text-slate-500 tabular-nums">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-5 rounded-full bg-gradient-to-b from-indigo-600 to-blue-600"></span>
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                        Struktur Anggaran &amp; Deposit BBM (Per Liter)
+                    </h2>
+                </div>
+                <span id="periodRangeCaption" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-slate-600 border border-slate-200/80 shadow-2xs tabular-nums self-start sm:self-auto">
                     Menampilkan: Semua Periode
-                </p>
+                </span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <!-- Deposit BBM (Per Jenis & Liter) - 5 cols -->
-                <div class="lg:col-span-5 bg-white rounded-2xl border border-indigo-200/80 shadow-card p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-3.5">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
-                                    <i data-lucide="fuel" class="w-4 h-4"></i>
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-indigo-200/90 shadow-card overflow-hidden flex flex-col justify-between">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3.5">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-xs flex items-center justify-center shrink-0">
+                                        <i data-lucide="fuel" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-slate-900">Deposit BBM (Per Liter)</h3>
+                                        <p class="text-[11px] text-slate-500">Kuota liter per BBM • Nilai ikut harga master</p>
+                                    </div>
                                 </div>
+                                <button type="button" onclick="runAdminGuardedAction(() => openTopUpModal('DEPOSIT'), 'Top Up Kuota Deposit Liter BBM')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer shrink-0 shadow-2xs">
+                                    <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-indigo-200"></i>
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    Top Up Liter
+                                </button>
+                            </div>
+
+                            <div class="flex items-baseline justify-between gap-2 bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-900 text-white rounded-xl px-4 py-3 mb-3.5 shadow-xs">
                                 <div>
-                                    <h3 class="text-sm font-bold text-slate-900">Deposit BBM (Per Liter)</h3>
-                                    <p class="text-[11px] text-slate-500">Kuota liter per BBM • Nilai ikut harga master</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Total Sisa Kuota &amp; Nilai Berjalan</p>
+                                    <p id="depositTotalLitersVal" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums mt-0.5">0,00 L</p>
+                                </div>
+                                <div class="text-right tabular-nums">
+                                    <span id="depositLowBadge" class="hidden inline-block mb-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">Stok Menipis</span>
+                                    <p id="depositBalanceVal" class="text-sm sm:text-base font-extrabold text-sky-300">Rp 0</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="runAdminGuardedAction(() => openTopUpModal('DEPOSIT'), 'Top Up Kuota Deposit Liter BBM')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer shrink-0">
-                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-indigo-200"></i>
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                Top Up Liter
+
+                            <!-- Per-Fuel Deposit Breakdown Grid -->
+                            <div id="depositFuelBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] tabular-nums">
+                            <span class="text-slate-500">Total Masuk: <strong id="depositTotalTopUpVal" class="text-slate-800">0,00 L</strong> • Terpakai: <strong id="depositTotalUsedVal" class="text-indigo-700">0,00 L</strong></span>
+                            <button type="button" onclick="openTopUpHistoryModal()" class="font-bold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer shrink-0">
+                                Riwayat Top-Up →
                             </button>
                         </div>
-
-                        <div class="flex items-baseline justify-between gap-2 bg-indigo-50/60 border border-indigo-100 rounded-xl px-3.5 py-2.5 mb-3">
-                            <div>
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Total Sisa Kuota &amp; Nilai Berjalan</p>
-                                <p id="depositTotalLitersVal" class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">0,00 L</p>
-                            </div>
-                            <div class="text-right tabular-nums">
-                                <span id="depositLowBadge" class="hidden inline-block mb-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Stok Menipis</span>
-                                <p id="depositBalanceVal" class="text-sm font-extrabold text-indigo-700">Rp 0</p>
-                            </div>
-                        </div>
-
-                        <!-- Per-Fuel Deposit Breakdown Grid -->
-                        <div id="depositFuelBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                    </div>
-
-                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] tabular-nums">
-                        <span class="text-slate-500">Total Masuk: <strong id="depositTotalTopUpVal" class="text-slate-800">0,00 L</strong> • Terpakai: <strong id="depositTotalUsedVal" class="text-indigo-700">0,00 L</strong></span>
-                        <button type="button" onclick="openTopUpHistoryModal()" class="font-bold text-indigo-600 hover:underline cursor-pointer shrink-0">
-                            Riwayat Top-Up →
-                        </button>
                     </div>
                 </div>
 
                 <!-- Dana Operasional SPBU - 4 cols -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-card p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
-                                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-emerald-200/90 shadow-card overflow-hidden flex flex-col justify-between">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-xs flex items-center justify-center shrink-0">
+                                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-slate-900">Dana Operasional SPBU</h3>
+                                        <p class="text-[11px] text-slate-500">Kas cadangan SPBU &amp; sumber reimburse</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-slate-900">Dana Operasional SPBU</h3>
-                                    <p class="text-[11px] text-slate-500">Kas cadangan SPBU &amp; sumber reimburse</p>
-                                </div>
+                                <button type="button" onclick="runAdminGuardedAction(() => openTopUpModal('OPERASIONAL'), 'Pengisian Kas Operasional SPBU')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-2xs">
+                                    <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-emerald-100"></i>
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    Isi Kas
+                                </button>
                             </div>
-                            <button type="button" onclick="runAdminGuardedAction(() => openTopUpModal('OPERASIONAL'), 'Pengisian Kas Operasional SPBU')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition cursor-pointer shrink-0">
-                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-emerald-600"></i>
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                Isi Kas
-                            </button>
+
+                            <div class="rounded-xl bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white border border-emerald-200/70 p-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Saldo Kas Operasional Tersedia</p>
+                                    <span id="opsLowBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200">Saldo Menipis</span>
+                                </div>
+                                <p id="opsBalanceVal" class="text-2xl font-extrabold text-emerald-950 tabular-nums mt-1">Rp 0</p>
+                            </div>
                         </div>
 
-                        <div class="flex items-center justify-between gap-2">
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Saldo Kas Operasional Tersedia</p>
-                            <span id="opsLowBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Saldo Menipis</span>
-                        </div>
-                        <p id="opsBalanceVal" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">Rp 0</p>
-                    </div>
-
-                    <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
-                        <div class="grid grid-cols-2 gap-2 text-xs tabular-nums">
-                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
-                                <span class="text-[10px] text-slate-400 block">Terpakai Langsung</span>
-                                <span id="opsDirectUsedVal" class="font-bold text-slate-800">Rp 0</span>
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
+                            <div class="grid grid-cols-2 gap-2 text-xs tabular-nums">
+                                <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                    <span class="text-[10px] font-medium text-slate-500 block">Terpakai Langsung</span>
+                                    <span id="opsDirectUsedVal" class="font-extrabold text-slate-800">Rp 0</span>
+                                </div>
+                                <div class="bg-emerald-50/60 rounded-xl px-3 py-2 border border-emerald-200/70">
+                                    <span class="text-[10px] font-medium text-emerald-700 block">Dipakai Reimburse</span>
+                                    <span id="opsReimbursedOutVal" class="font-extrabold text-emerald-800">Rp 0</span>
+                                </div>
                             </div>
-                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
-                                <span class="text-[10px] text-slate-400 block">Dipakai Reimburse</span>
-                                <span id="opsReimbursedOutVal" class="font-bold text-emerald-700">Rp 0</span>
-                            </div>
+                            <p class="text-[11px] text-slate-500 leading-snug">
+                                Dipakai untuk pembelian SPBU langsung dan pelunasan <strong class="text-slate-700">Talangan</strong>.
+                            </p>
                         </div>
-                        <p class="text-[11px] text-slate-500 leading-snug">
-                            Dipakai untuk pembelian SPBU langsung dan pelunasan <strong class="text-slate-700">Talangan</strong>.
-                        </p>
                     </div>
                 </div>
 
                 <!-- Talangan & Reimburse - 3 cols -->
-                <div class="lg:col-span-3 bg-white rounded-2xl border border-amber-200/90 shadow-card p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-2">
-                                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70 flex items-center justify-center shrink-0">
-                                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                <div class="lg:col-span-3 bg-white rounded-2xl border border-amber-200/90 shadow-card overflow-hidden flex flex-col justify-between">
+                    <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xs flex items-center justify-center shrink-0">
+                                        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-slate-900">Talangan</h3>
+                                        <p class="text-[11px] text-slate-500">Diganti dari Kas Ops</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-slate-900">Talangan</h3>
-                                    <p class="text-[11px] text-slate-500">Diganti dari Kas Ops</p>
-                                </div>
+                                <button type="button" onclick="runAdminGuardedAction(() => openReimburseModal(), 'Proses Reimburse Talangan ke Kas Operasional')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer shrink-0 shadow-2xs">
+                                    <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-amber-100"></i>
+                                    <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+                                    Reimburse
+                                </button>
                             </div>
-                            <button type="button" onclick="runAdminGuardedAction(() => openReimburseModal(), 'Proses Reimburse Talangan ke Kas Operasional')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer shrink-0">
-                                <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-amber-100"></i>
-                                <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
-                                Reimburse
-                            </button>
+
+                            <div class="rounded-xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border border-amber-200/80 p-3.5">
+                                <div class="flex items-center justify-between gap-1">
+                                    <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Belum Direimburse</p>
+                                    <span id="pendingTalanganCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-200/70 text-amber-950 tabular-nums">
+                                        0 item
+                                    </span>
+                                </div>
+                                <p id="pendingTalanganVal" class="text-2xl font-extrabold text-amber-800 tabular-nums mt-1">Rp 0</p>
+                            </div>
                         </div>
 
-                        <div class="flex items-baseline justify-between gap-2">
-                            <div>
-                                <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Belum Direimburse</p>
-                                <p id="pendingTalanganVal" class="text-2xl font-extrabold text-amber-700 tabular-nums mt-0.5">Rp 0</p>
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs tabular-nums bg-emerald-50/70 rounded-xl px-3 py-2 border border-emerald-200/70">
+                                <span class="text-slate-600 font-medium">Sudah Reimburse:</span>
+                                <span id="settledTalanganVal" class="font-extrabold text-emerald-700">Rp 0</span>
                             </div>
-                            <span id="pendingTalanganCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 tabular-nums">
-                                0 item
-                            </span>
+                            <p class="text-[11px] text-slate-500 leading-snug">
+                                Pelunasan otomatis memotong <strong class="text-slate-700">Kas Operasional SPBU</strong>.
+                            </p>
                         </div>
-                    </div>
-
-                    <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
-                        <div class="flex items-center justify-between text-xs tabular-nums bg-amber-50/50 rounded-xl px-3 py-2 border border-amber-100">
-                            <span class="text-slate-600">Sudah Reimburse:</span>
-                            <span id="settledTalanganVal" class="font-bold text-emerald-700">Rp 0</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 leading-snug">
-                            Pelunasan otomatis memotong <strong class="text-slate-700">Kas Operasional SPBU</strong>.
-                        </p>
                     </div>
                 </div>
             </div>
@@ -314,36 +327,59 @@
         <!-- SUMMARY KPI & FLEET CARDS -->
         <section id="fleetSection" aria-label="Ringkasan Konsumsi dan Armada" class="space-y-4">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-card px-4 py-3.5">
-                    <span class="text-[11px] font-semibold text-slate-500">Total Liter Terpakai</span>
-                    <p id="summaryTotalLiters" class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">0,00 L</p>
-                    <span id="summaryTxCount" class="text-[11px] text-slate-400 tabular-nums">0 transaksi</span>
+                <div class="bg-gradient-to-br from-white via-white to-blue-50/70 rounded-2xl border border-blue-200/80 shadow-card px-4 py-3.5 flex items-start justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-slate-500">Total Liter Terpakai</span>
+                        <p id="summaryTotalLiters" class="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums mt-1">0,00 L</p>
+                        <span id="summaryTxCount" class="text-[11px] font-medium text-blue-700 tabular-nums">0 transaksi</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="droplets" class="w-4 h-4"></i>
+                    </div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-card px-4 py-3.5">
-                    <span class="text-[11px] font-semibold text-slate-500">Total Biaya BBM</span>
-                    <p id="summaryTotalCost" class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">Rp 0</p>
-                    <span id="summaryAvgPrice" class="text-[11px] text-slate-400 tabular-nums">Rata-rata Rp 0/L</span>
+                <div class="bg-gradient-to-br from-white via-white to-indigo-50/70 rounded-2xl border border-indigo-200/80 shadow-card px-4 py-3.5 flex items-start justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-slate-500">Total Biaya BBM</span>
+                        <p id="summaryTotalCost" class="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums mt-1">Rp 0</p>
+                        <span id="summaryAvgPrice" class="text-[11px] font-medium text-indigo-700 tabular-nums">Rata-rata Rp 0/L</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="banknote" class="w-4 h-4"></i>
+                    </div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-card px-4 py-3.5">
-                    <span class="text-[11px] font-semibold text-slate-500">Rata-rata Harian Armada</span>
-                    <p id="summaryDailyAvgLiters" class="text-xl font-extrabold text-indigo-700 tabular-nums mt-1">0,00 L/hr</p>
-                    <span id="summaryDailyAvgCost" class="text-[11px] text-slate-400 tabular-nums">Rp 0 / hari</span>
+                <div class="bg-gradient-to-br from-white via-white to-violet-50/70 rounded-2xl border border-violet-200/80 shadow-card px-4 py-3.5 flex items-start justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-slate-500">Rata-rata Harian Armada</span>
+                        <p id="summaryDailyAvgLiters" class="text-lg sm:text-xl font-extrabold text-violet-800 tabular-nums mt-1">0,00 L/hr</p>
+                        <span id="summaryDailyAvgCost" class="text-[11px] font-medium text-slate-500 tabular-nums">Rp 0 / hari</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="gauge" class="w-4 h-4"></i>
+                    </div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-card px-4 py-3.5">
-                    <span class="text-[11px] font-semibold text-slate-500">Bukti Foto Terlampir</span>
-                    <p id="summaryPhotoCount" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-1">0 foto</p>
-                    <span id="summaryPhotoDriveHint" class="text-[11px] text-slate-400">Tersimpan di Google Drive</span>
+                <div class="bg-gradient-to-br from-white via-white to-emerald-50/70 rounded-2xl border border-emerald-200/80 shadow-card px-4 py-3.5 flex items-start justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold text-slate-500">Bukti Foto Terlampir</span>
+                        <p id="summaryPhotoCount" class="text-lg sm:text-xl font-extrabold text-emerald-700 tabular-nums mt-1">0 foto</p>
+                        <span id="summaryPhotoDriveHint" class="text-[11px] font-medium text-slate-500">Tersimpan di Google Drive</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                    </div>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                <div>
-                    <h2 class="text-base font-extrabold text-slate-900">Tracking Armada Proyek</h2>
-                    <p class="text-xs text-slate-500">
-                        Klik Riwayat untuk memfilter unit, atau catat pengisian BBM langsung dari tiap kartu
-                    </p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-5 rounded-full bg-gradient-to-b from-emerald-500 to-teal-600"></span>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">Tracking Armada Proyek</h2>
+                        <p class="text-xs text-slate-500">
+                            Klik Riwayat untuk memfilter unit, atau catat pengisian BBM langsung dari tiap kartu
+                        </p>
+                    </div>
                 </div>
-                <button type="button" onclick="runAdminGuardedAction(() => openNewUnitModal(), 'Menambah Unit Armada Baru')" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition cursor-pointer">
+                <button type="button" onclick="runAdminGuardedAction(() => openNewUnitModal(), 'Menambah Unit Armada Baru')" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 shadow-2xs transition cursor-pointer">
                     <i data-lucide="lock" data-admin-lock="true" class="w-3 h-3 text-slate-400"></i>
                     <i data-lucide="plus" class="w-3.5 h-3.5 text-indigo-600"></i>
                     Tambah Unit
@@ -509,8 +545,13 @@
                     </button>
 
                     <button type="button" onclick="exportTransactionsCsv()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                         <span>Export CSV</span>
+                    </button>
+
+                    <button type="button" onclick="exportTransactionsPdf()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        <span>Export PDF</span>
                     </button>
                 </div>
             </div>
@@ -588,52 +629,56 @@
         </section>
     </main>
 
-    <!-- FOOTER WITH LOGO & CREATOR CREDIT -->
-    <footer class="border-t border-slate-200/80 bg-white py-5 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+    <!-- FOOTER WITH LOGO & CREATOR CREDIT (SEAMLESS BOTTOM PADDING FOR MOBILE NAV) -->
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 pt-6 pb-24 md:pb-6 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-3 text-center sm:text-left">
-                <div class="inline-flex items-center gap-2 select-none shrink-0" aria-label="TMLEnergy Solar Energy Solution">
-    <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 25L27 36L24.5 40.5L5.5 28L8 25Z" fill="#DC2626"/>
-        <path d="M26.5 36.5C34.5 20.5 46.5 9.5 60 4C53 18.5 41 31.5 25 41.5L26.5 36.5Z" fill="#DC2626"/>
-    </svg>
-    <div class="leading-none text-left">
-        <div class="text-xs font-extrabold tracking-tight text-slate-900">TMLEnergy</div>
-        <div class="text-[9px] font-medium text-slate-500 mt-0.5">Solar Energy Solution</div>
-    </div>
-</div>
+                <div class="px-2.5 py-1.5 rounded-xl bg-white shadow-xs shrink-0">
+                    <div class="inline-flex items-center gap-2 select-none shrink-0" aria-label="TMLEnergy Solar Energy Solution">
+                        <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 25L27 36L24.5 40.5L5.5 28L8 25Z" fill="#DC2626"/>
+                            <path d="M26.5 36.5C34.5 20.5 46.5 9.5 60 4C53 18.5 41 31.5 25 41.5L26.5 36.5Z" fill="#DC2626"/>
+                        </svg>
+                        <div class="leading-none text-left">
+                            <div class="text-xs font-extrabold tracking-tight text-slate-900">TMLEnergy</div>
+                            <div class="text-[9px] font-medium text-slate-500 mt-0.5">Solar Energy Solution</div>
+                        </div>
+                    </div>
+                </div>
                 <div>
-                    <p class="font-bold text-slate-700">
-                        TMLEnergy Solar Energy Solution • <span class="text-slate-900">Website by Tony Mardyansyah</span>
+                    <p class="font-bold text-white">
+                        Website by Tony Mardyansyah • <span class="text-red-400">TMLEnergy Solar Energy Solution</span>
                     </p>
-                    <p class="text-[11px] text-slate-500">
+                    <p class="text-[11px] text-slate-400 mt-0.5">
                         Dashboard Monitoring BBM Proyek • Terintegrasi Google Sheets &amp; Google Drive
                     </p>
                 </div>
             </div>
-            <span id="footerSyncStatusText" class="text-[11px] font-medium text-slate-500">Terhubung ke Google Sheets</span>
+            <span id="footerSyncStatusText" class="px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-[11px] font-semibold">Terhubung ke Google Sheets</span>
         </div>
     </footer>
 
     <!-- MOBILE BOTTOM NAVIGATION BAR -->
-    <nav aria-label="Navigasi Cepat HP" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-float">
-        <button type="button" onclick="scrollToSection('topSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-indigo-600 cursor-pointer">
+    <nav aria-label="Navigasi Cepat HP" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex items-center justify-around shadow-float">
+        <button type="button" onclick="scrollToSection('topSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-indigo-300 hover:text-white cursor-pointer">
             <i data-lucide="home" class="w-4 h-4"></i>
             <span>Beranda</span>
         </button>
-        <button type="button" onclick="openFuelLogModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-slate-700 hover:text-indigo-600 cursor-pointer">
-            <i data-lucide="plus-square" class="w-4 h-4 text-indigo-600"></i>
-            <span>Input BBM</span>
+        <button type="button" onclick="openFuelLogModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-white cursor-pointer">
+            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 flex items-center justify-center">
+                <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+            </span>
+            <span class="text-indigo-200">Input BBM</span>
         </button>
-        <button type="button" onclick="scrollToSection('budgetSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-semibold text-slate-600 hover:text-indigo-600 cursor-pointer">
+        <button type="button" onclick="scrollToSection('budgetSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer">
             <i data-lucide="wallet" class="w-4 h-4"></i>
             <span>Deposit</span>
         </button>
-        <button type="button" onclick="scrollToSection('fleetSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-semibold text-slate-600 hover:text-indigo-600 cursor-pointer">
+        <button type="button" onclick="scrollToSection('fleetSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer">
             <i data-lucide="truck" class="w-4 h-4"></i>
             <span>Armada</span>
         </button>
-        <button type="button" onclick="openWhatsAppReportModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-emerald-700 cursor-pointer">
+        <button type="button" onclick="openWhatsAppReportModal()" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>Laporan WA</span>
         </button>
@@ -1087,8 +1132,8 @@
                 </div>
 
                 <div>
-                    <label for="topUpNotesInput" class="block text-xs font-bold text-slate-700 mb-1">Keterangan <span class="text-rose-600">*</span></label>
-                    <input type="text" id="topUpNotesInput" required placeholder="Contoh: Ops PJUM 1/SPP 2" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="topUpNotesInput" class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Referensi SPBU <span class="text-rose-600">*</span></label>
+                    <input type="text" id="topUpNotesInput" required placeholder="cth: Ops PJUM 1 / SPP 1" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
@@ -1158,7 +1203,7 @@
                     </div>
                     <div>
                         <label for="reimbNotesInput" class="block text-xs font-bold text-slate-700 mb-1">Catatan Reimburse <span class="text-rose-600">*</span></label>
-                        <input type="text" id="reimbNotesInput" required placeholder="Contoh: Talangan Tony - PJUM 1" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input type="text" id="reimbNotesInput" required placeholder="cth: Pelunasan talangan mingguan" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     </div>
                 </div>
 
@@ -1354,10 +1399,10 @@
 
             if (badgeBtn && badgeText) {
                 if (active) {
-                    badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-emerald-300 border border-slate-800 hover:bg-slate-800 transition cursor-pointer';
+                    badgeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40 hover:bg-amber-400/30 transition cursor-pointer whitespace-nowrap';
                     badgeText.textContent = `Mode Admin • ${getStoredAdminName()}`;
                 } else {
-                    badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70 transition cursor-pointer';
+                    badgeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20 transition cursor-pointer whitespace-nowrap';
                     badgeText.textContent = 'Mode Lapangan';
                 }
             }
@@ -1594,7 +1639,6 @@
         function detectFuelTypeFromText(text, fallback = 'Pertalite') {
             const lower = String(text || '').toLowerCase();
             if (!lower) return fallback;
-            // Check longer names first so 'Pertamina Dex' matches before 'Dex'
             const sortedNames = Object.keys(fuelPrices).sort((a, b) => b.length - a.length);
             for (const fName of sortedNames) {
                 if (lower.includes(fName.toLowerCase())) return fName;
@@ -1617,7 +1661,7 @@
                     { id: 'topup-dep-1', type: 'DEPOSIT', fuelType: 'Pertalite', liters: 200, amount: 200 * (fuelPrices['Pertalite'] || 10000), date: offsetDay(9), notes: 'Deposit kuota 200 L Pertalite SPBU Proyek [Admin: Budi]' },
                     { id: 'topup-dep-2', type: 'DEPOSIT', fuelType: 'Dexlite', liters: 150, amount: 150 * (fuelPrices['Dexlite'] || 14550), date: offsetDay(9), notes: 'Deposit kuota 150 L Dexlite SPBU Proyek [Admin: Budi]' },
                     { id: 'topup-dep-3', type: 'DEPOSIT', fuelType: 'Bio Solar', liters: 250, amount: 250 * (fuelPrices['Bio Solar'] || 6800), date: offsetDay(9), notes: 'Deposit kuota 250 L Bio Solar SPBU Proyek [Admin: Budi]' },
-                    { id: 'topup-ops-1', type: 'OPERASIONAL', fuelType: '', liters: 0, amount: 2000000, date: offsetDay(8), notes: 'Kas cadangan operasional SPBU lapangan [Admin: Budi]' }
+                    { id: 'topup-ops-1', type: 'OPERASIONAL', fuelType: '', liters: 0, amount: 2000000, date: offsetDay(8), notes: 'Ops PJUM 1 / SPP 1 [Admin: Budi]' }
                 ],
                 transactions: [
                     { id: 'tx-101', unitId: 'hilux', fuelType: 'Pertalite', source: 'DEPOSIT', reimbursed: false, reimbursedAt: '', reimbursementId: '', date: offsetDay(7), time: '08:15', odometer: 42150, pricePerLiter: fuelPrices['Pertalite'] || 10000, liters: 35.0, cost: 35 * (fuelPrices['Pertalite'] || 10000), notes: 'Pertalite • SPBU KM 12 — survey jalur site utara', photo: '' },
@@ -1731,8 +1775,8 @@
             const modalDesc = document.getElementById('gasModalStatusDesc');
 
             if (isGasConnected()) {
-                if (badgeBtn) badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer';
-                if (badgeDot) badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                if (badgeBtn) badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25 transition cursor-pointer whitespace-nowrap';
+                if (badgeDot) badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0';
                 if (badgeText) badgeText.textContent = 'Terhubung ke Google Sheets';
                 if (syncNowBtn) syncNowBtn.classList.remove('hidden');
                 if (footerText) {
@@ -1750,8 +1794,8 @@
                         : 'Aktif membaca & menulis ke Google Sheets dan mengunggah foto bukti ke Google Drive.';
                 }
             } else {
-                if (badgeBtn) badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer';
-                if (badgeDot) badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+                if (badgeBtn) badgeBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 transition cursor-pointer whitespace-nowrap';
+                if (badgeDot) badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
                 if (badgeText) badgeText.textContent = 'Mode Demo Lokal';
                 if (syncNowBtn) syncNowBtn.classList.add('hidden');
                 if (footerText) footerText.textContent = 'Mode Demo Lokal (localStorage)';
@@ -2465,21 +2509,32 @@
                         : 0;
                     const isLow = item.topUpLiters > 0 && item.remainingLiters <= LOW_DEPOSIT_LITER_THRESHOLD;
                     const isEmpty = item.remainingLiters <= 0;
-                    const barColor = isEmpty ? 'bg-rose-500' : (isLow ? 'bg-amber-500' : 'bg-indigo-600');
                     const remTextCls = isEmpty ? 'text-rose-700' : (isLow ? 'text-amber-700' : 'text-slate-900');
 
+                    const fuelTints = {
+                        'Pertalite': 'from-emerald-50/80 to-white border-emerald-200/80',
+                        'Dexlite': 'from-indigo-50/80 to-white border-indigo-200/80',
+                        'Bio Solar': 'from-amber-50/80 to-white border-amber-200/80',
+                        'Pertamax': 'from-sky-50/80 to-white border-sky-200/80',
+                        'Pertamina Dex': 'from-purple-50/80 to-white border-purple-200/80'
+                    };
+                    const cardTint = fuelTints[item.fuelType] || 'from-slate-50 to-white border-slate-200/80';
+                    const barHex = isEmpty ? '#E11D48' : (isLow ? '#D97706' : (FUEL_COLORS[item.fuelType] || '#4F46E5'));
                     return `
-                        <div class="rounded-xl bg-slate-50/90 border border-slate-200/80 px-3 py-2.5 text-xs tabular-nums">
+                        <div class="rounded-xl bg-gradient-to-br ${cardTint} border px-3 py-2.5 text-xs tabular-nums shadow-2xs">
                             <div class="flex items-center justify-between gap-1">
-                                <span class="font-extrabold text-slate-800 truncate">${escapeHtml(item.fuelType)}</span>
-                                <span class="text-[10px] font-semibold text-slate-400 shrink-0">${formatRupiah(item.rate)}/L</span>
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${barHex}"></span>
+                                    <span class="font-extrabold text-slate-900 truncate">${escapeHtml(item.fuelType)}</span>
+                                </div>
+                                <span class="text-[10px] font-semibold text-slate-500 shrink-0">${formatRupiah(item.rate)}/L</span>
                             </div>
-                            <div class="flex items-baseline justify-between gap-1 mt-1">
+                            <div class="flex items-baseline justify-between gap-1 mt-1.5">
                                 <span class="font-extrabold ${remTextCls}">${item.remainingLiters.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / ${item.topUpLiters.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 0 })} L</span>
-                                <span class="text-[11px] font-bold text-indigo-700">${formatRupiah(item.remainingValue)}</span>
+                                <span class="text-[11px] font-extrabold text-indigo-700">${formatRupiah(item.remainingValue)}</span>
                             </div>
-                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-1.5">
-                                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${remPct}%"></div>
+                            <div class="w-full h-1.5 bg-slate-200/90 rounded-full overflow-hidden mt-1.5">
+                                <div class="h-full rounded-full transition-all duration-300" style="width: ${remPct}%; background-color: ${barHex}"></div>
                             </div>
                         </div>
                     `;
@@ -2542,8 +2597,11 @@
                 const isSelected = activeUnitFilter === u.id;
                 const isActiveUnit = u.active !== false;
 
+                const unitAccent = u.color || '#4F46E5';
                 return `
-                    <div class="bg-white rounded-2xl border ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/15' : 'border-slate-200/90'} ${isActiveUnit ? '' : 'opacity-75'} shadow-card p-5 flex flex-col justify-between transition">
+                    <div class="bg-white rounded-2xl border ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/20' : 'border-slate-200/90'} ${isActiveUnit ? '' : 'opacity-75'} shadow-card overflow-hidden flex flex-col justify-between transition">
+                        <div class="h-1.5 w-full" style="background-color: ${unitAccent}"></div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
@@ -2608,11 +2666,12 @@
                                     ${isSelected ? 'Difilter' : 'Riwayat'}
                                 </button>
                                 ${isActiveUnit ? `
-                                    <button type="button" onclick="openFuelLogModal('${u.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                                    <button type="button" onclick="openFuelLogModal('${u.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-2xs">
                                         + Isi BBM
                                     </button>
                                 ` : ''}
                             </div>
+                        </div>
                         </div>
                     </div>
                 `;
@@ -2787,8 +2846,11 @@
                                 <div class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(u ? u.plate : '')}</div>
                             </td>
                             <td class="py-3 px-3 whitespace-nowrap">
-                                <div class="font-semibold text-slate-700">${escapeHtml(tx.fuelType || 'BBM')}</div>
-                                <div class="text-[10px] text-slate-400 tabular-nums">${formatRupiah(tx.pricePerLiter || 0)}/L</div>
+                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200/80">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${FUEL_COLORS[tx.fuelType] || '#4F46E5'}"></span>
+                                    ${escapeHtml(tx.fuelType || 'BBM')}
+                                </span>
+                                <div class="text-[10px] text-slate-400 tabular-nums mt-0.5">${formatRupiah(tx.pricePerLiter || 0)}/L</div>
                             </td>
                             <td class="py-3 px-3 whitespace-nowrap">${sourceBadge}</td>
                             <td class="py-3 px-3 text-right font-extrabold text-slate-900 tabular-nums whitespace-nowrap">${formatLiter(tx.liters)}</td>
@@ -2966,7 +3028,6 @@
             lines.push(`• Total Biaya: *${formatRupiah(totalPeriodCost)}*`);
 
             if (filteredTxs.length > 0) {
-                // Breakdown by fuel type
                 const byFuel = {};
                 filteredTxs.forEach(t => {
                     const ft = t.fuelType || 'BBM';
@@ -3502,7 +3563,9 @@
 
             document.getElementById('topUpAdminSubtitle').textContent = `Mode Admin Aktif • ${getStoredAdminName()}`;
             document.getElementById('topUpDateInput').value = new Date().toISOString().split('T')[0];
-            document.getElementById('topUpNotesInput').value = '';
+            const topUpNotesEl = document.getElementById('topUpNotesInput');
+            topUpNotesEl.value = '';
+            topUpNotesEl.placeholder = 'cth: Ops PJUM 1 / SPP 1';
             document.getElementById('topUpModal').classList.remove('hidden');
         }
 
@@ -3988,6 +4051,212 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast('File CSV rekap transaksi berhasil diunduh.', 'success');
+        }
+
+        /* =====================================================================
+           EXPORT PDF (PRINT-READY EXECUTIVE REPORT WITH TMLEnergy HEADER)
+           ===================================================================== */
+        function exportTransactionsPdf() {
+            const periodTxs = getFilteredTransactions();
+            const bounds = getPeriodBounds();
+            const b = computeGlobalBudgets();
+
+            const searchQuery = (document.getElementById('filterSearchInput')?.value || '').trim().toLowerCase();
+            const rowsToExport = periodTxs
+                .filter(tx => {
+                    if (activeUnitFilter !== 'ALL' && tx.unitId !== activeUnitFilter) return false;
+                    if (activeFuelFilter !== 'ALL' && (tx.fuelType || 'Pertalite') !== activeFuelFilter) return false;
+                    if (activeSourceFilter !== 'ALL' && tx.source !== activeSourceFilter) return false;
+                    if (activeReimbStatusFilter !== 'ALL') {
+                        if (tx.source !== 'TALANGAN') return false;
+                        if (activeReimbStatusFilter === 'PENDING' && tx.reimbursed) return false;
+                        if (activeReimbStatusFilter === 'SETTLED' && !tx.reimbursed) return false;
+                    }
+                    if (searchQuery) {
+                        const u = state.units.find(item => item.id === tx.unitId);
+                        const hay = `${u ? u.name : ''} ${u ? u.plate : ''} ${tx.notes || ''} ${tx.fuelType || ''}`.toLowerCase();
+                        if (!hay.includes(searchQuery)) return false;
+                    }
+                    return true;
+                })
+                .sort((a, z) => `${a.date} ${a.time || '00:00'}`.localeCompare(`${z.date} ${z.time || '00:00'}`));
+
+            if (rowsToExport.length === 0) {
+                showToast('Tidak ada data transaksi sesuai filter saat ini untuk dicetak ke PDF.', 'info');
+                return;
+            }
+
+            const totalLiters = rowsToExport.reduce((s, t) => s + (Number(t.liters) || 0), 0);
+            const totalCost = rowsToExport.reduce((s, t) => s + (Number(t.cost) || 0), 0);
+            const printedAt = new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+
+            const depositRowsHtml = Object.values(b.depositByFuel)
+                .filter(item => item.topUpLiters > 0 || item.usedLiters > 0)
+                .map(item => `
+                    <tr>
+                        <td style="padding:6px 8px;border:1px solid #CBD5E1;font-weight:700;">${escapeHtml(item.fuelType)}</td>
+                        <td style="padding:6px 8px;border:1px solid #CBD5E1;text-align:right;">${formatRupiah(item.rate)}/L</td>
+                        <td style="padding:6px 8px;border:1px solid #CBD5E1;text-align:right;">${formatLiter(item.topUpLiters)}</td>
+                        <td style="padding:6px 8px;border:1px solid #CBD5E1;text-align:right;">${formatLiter(item.usedLiters)}</td>
+                        <td style="padding:6px 8px;border:1px solid #CBD5E1;text-align:right;font-weight:700;color:#1E3A8A;">${formatLiter(item.remainingLiters)}</td>
+                        <td style="padding:6px 8px;border:1px solid #CBD5E1;text-align:right;font-weight:700;">${formatRupiah(item.remainingValue)}</td>
+                    </tr>
+                `).join('');
+
+            const txRowsHtml = rowsToExport.map((tx, idx) => {
+                const u = state.units.find(item => item.id === tx.unitId);
+                const srcLabel = tx.source === 'DEPOSIT'
+                    ? 'Deposit BBM'
+                    : (tx.source === 'OPERASIONAL'
+                        ? 'Kas Operasional'
+                        : (tx.reimbursed ? 'Talangan (Lunas)' : 'Talangan (Pending)'));
+                const odoText = tx.odometer ? `KM ${Number(tx.odometer).toLocaleString('id-ID')}` : '-';
+                const fotoLink = tx.photo && tx.photo.startsWith('http')
+                    ? `<a href="${escapeHtml(tx.photo)}" target="_blank" style="color:#2563EB;text-decoration:underline;">Link Foto</a>`
+                    : (tx.photo ? 'Terlampir' : '-');
+
+                return `
+                    <tr>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;text-align:center;">${idx + 1}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;white-space:nowrap;">${formatDateId(tx.date)}<br><span style="color:#64748B;font-size:10px;">${escapeHtml(tx.time || '')}</span></td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;"><strong>${escapeHtml(u ? u.name : 'Unit')}</strong><br><span style="color:#64748B;font-size:10px;">${escapeHtml(u ? u.plate : '')}</span></td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;">${escapeHtml(tx.fuelType || 'BBM')}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;">${srcLabel}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;text-align:right;font-weight:700;">${formatLiter(tx.liters)}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;text-align:right;font-weight:700;">${formatRupiah(tx.cost)}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;white-space:nowrap;">${odoText}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;">${escapeHtml(tx.notes || '-')}</td>
+                        <td style="padding:6px 7px;border:1px solid #CBD5E1;text-align:center;">${fotoLink}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const printWin = window.open('', '_blank', 'width=1050,height=800');
+            if (!printWin) {
+                showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak / simpan PDF.', 'error');
+                return;
+            }
+
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan_BBM_TMLEnergy_${new Date().toISOString().split('T')[0]}</title>
+    <style>
+        @page { size: A4 landscape; margin: 12mm; }
+        body { font-family: 'Inter', Arial, sans-serif; color: #0F172A; font-size: 11px; margin: 0; padding: 0; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0F172A; padding-bottom: 10px; margin-bottom: 14px; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .title { font-size: 16px; font-weight: 800; margin: 0; }
+        .subtitle { font-size: 11px; color: #475569; margin: 2px 0 0 0; }
+        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+        .kpi-box { border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; background: #F8FAFC; }
+        .kpi-label { font-size: 10px; color: #475569; font-weight: 700; text-transform: uppercase; }
+        .kpi-val { font-size: 14px; font-weight: 800; margin-top: 3px; }
+        h3 { font-size: 12px; font-weight: 800; text-transform: uppercase; color: #1E293B; margin: 14px 0 6px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+        th { background: #0F172A; color: #FFFFFF; padding: 7px; border: 1px solid #0F172A; text-align: left; font-size: 10px; text-transform: uppercase; }
+        .footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #CBD5E1; display: flex; justify-content: space-between; font-size: 10px; color: #64748B; }
+        @media print { .no-print { display: none !important; } }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="background:#EFF6FF;border:1px solid #BFDBFE;padding:10px 14px;margin-bottom:14px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:700;color:#1E3A8A;">Pratinjau Laporan PDF — Klik "Simpan / Cetak PDF" lalu pilih tujuan "Save as PDF".</span>
+        <button onclick="window.print()" style="background:#1D4ED8;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;">Simpan / Cetak PDF</button>
+    </div>
+
+    <div class="header">
+        <div class="brand">
+            <svg width="36" height="32" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 25L27 36L24.5 40.5L5.5 28L8 25Z" fill="#DC2626"/>
+                <path d="M26.5 36.5C34.5 20.5 46.5 9.5 60 4C53 18.5 41 31.5 25 41.5L26.5 36.5Z" fill="#DC2626"/>
+            </svg>
+            <div>
+                <p class="title">LAPORAN MONITORING BBM PROYEK</p>
+                <p class="subtitle">TMLEnergy Solar Energy Solution • Periode: <strong>${escapeHtml(bounds.label)}</strong></p>
+            </div>
+        </div>
+        <div style="text-align:right;font-size:10px;color:#475569;">
+            <div>Dicetak: <strong>${escapeHtml(printedAt)}</strong></div>
+            <div>Website by Tony Mardyansyah</div>
+        </div>
+    </div>
+
+    <div class="kpi-row">
+        <div class="kpi-box">
+            <div class="kpi-label">Total Liter (Filter)</div>
+            <div class="kpi-val">${formatLiter(totalLiters)} (${rowsToExport.length}x)</div>
+        </div>
+        <div class="kpi-box">
+            <div class="kpi-label">Total Biaya BBM (Filter)</div>
+            <div class="kpi-val">${formatRupiah(totalCost)}</div>
+        </div>
+        <div class="kpi-box">
+            <div class="kpi-label">Saldo Kas Operasional SPBU</div>
+            <div class="kpi-val" style="color:#047857;">${formatRupiah(b.opsBalance)}</div>
+        </div>
+        <div class="kpi-box">
+            <div class="kpi-label">Talangan Pending Reimburse</div>
+            <div class="kpi-val" style="color:#B45309;">${formatRupiah(b.pendingTalanganAmount)}</div>
+        </div>
+    </div>
+
+    <h3>1. Ringkasan Kuota Deposit BBM (Per Liter)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Jenis BBM</th>
+                <th style="text-align:right;">Harga Master</th>
+                <th style="text-align:right;">Total Masuk</th>
+                <th style="text-align:right;">Terpakai</th>
+                <th style="text-align:right;">Sisa Kuota</th>
+                <th style="text-align:right;">Valuasi Sisa (Rp)</th>
+            </tr>
+        </thead>
+        <tbody>${depositRowsHtml || '<tr><td colspan="6" style="padding:8px;text-align:center;">Belum ada data deposit</td></tr>'}</tbody>
+    </table>
+
+    <h3>2. Rincian Transaksi Pengisian BBM</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="text-align:center;width:28px;">No</th>
+                <th>Tanggal</th>
+                <th>Unit Armada</th>
+                <th>BBM</th>
+                <th>Sumber Dana</th>
+                <th style="text-align:right;">Liter</th>
+                <th style="text-align:right;">Biaya (Rp)</th>
+                <th>Odometer</th>
+                <th>Lokasi &amp; Catatan</th>
+                <th style="text-align:center;">Bukti</th>
+            </tr>
+        </thead>
+        <tbody>${txRowsHtml}</tbody>
+        <tfoot>
+            <tr style="background:#F1F5F9;font-weight:800;">
+                <td colspan="5" style="padding:7px;border:1px solid #CBD5E1;text-align:right;">TOTAL PERIODE TERPILIH</td>
+                <td style="padding:7px;border:1px solid #CBD5E1;text-align:right;">${formatLiter(totalLiters)}</td>
+                <td style="padding:7px;border:1px solid #CBD5E1;text-align:right;">${formatRupiah(totalCost)}</td>
+                <td colspan="3" style="padding:7px;border:1px solid #CBD5E1;"></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="footer">
+        <span>Website by Tony Mardyansyah • TMLEnergy Solar Energy Solution</span>
+        <span>Dokumen Rekap Monitoring BBM Proyek</span>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() { window.print(); }, 350);
+        };
+    <\/script>
+</body>
+</html>`);
+            printWin.document.close();
         }
 
         /* =====================================================================
