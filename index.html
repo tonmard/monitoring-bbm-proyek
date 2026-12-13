@@ -10,6 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BBM Proyek">
     <meta name="theme-color" content="#0F172A">
+    <!-- Favicon & Apple Touch Icon menggunakan SVG vektor ringan -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cpath d='M24 54 L48 68 L44 74 L20 58 Z' fill='%23DC2626'/%3E%3Cpath d='M48 68 C58 46 74 30 96 22 C86 42 68 60 46 75 Z' fill='%23DC2626'/%3E%3Ctext x='60' y='96' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='17' fill='%230F172A'%3ETMLEnergy%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cpath d='M24 54 L48 68 L44 74 L20 58 Z' fill='%23DC2626'/%3E%3Cpath d='M48 68 C58 46 74 30 96 22 C86 42 68 60 46 75 Z' fill='%23DC2626'/%3E%3Ctext x='60' y='96' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='17' fill='%230F172A'%3ETMLEnergy%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -62,15 +63,15 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-900 overflow-x-hidden">
 
-    <!-- Toast Notifications -->
+    <!-- Notifikasi Toast -->
     <div id="toastContainer" class="fixed bottom-20 md:bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-    <!-- TOP EXECUTIVE HEADER (NON-STICKY ON ALL VIEWPORTS SO IT SCROLLS CLEANLY) -->
+    <!-- TOP EXECUTIVE HEADER (NON-STICKY AGAR SCROLL LEBIH LEGA DI HP) -->
     <header id="topSection" class="relative z-20 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white border-b border-slate-800 shadow-md" style="position: relative !important;">
         <div class="h-1 w-full bg-gradient-to-r from-red-600 via-indigo-500 to-emerald-500"></div>
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-4">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
-                <!-- Brand + Title + Status Pills -->
+                <!-- Logo Brand + Judul + Badge Status -->
                 <div class="flex items-start sm:items-center gap-3 min-w-0">
                     <div class="h-11 sm:h-12 px-2.5 sm:px-3 rounded-xl bg-white shadow-sm border border-white/20 flex items-center justify-center shrink-0">
                         <div class="inline-flex items-center gap-1.5 sm:gap-2 select-none shrink-0" aria-label="TMLEnergy Solar Energy Solution">
@@ -110,7 +111,7 @@
                     </div>
                 </div>
 
-                <!-- Action Toolbar -->
+                <!-- Toolbar Aksi Cepat -->
                 <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
                     <div class="grid grid-cols-2 sm:flex items-center gap-2">
                         <button type="button" onclick="openFuelLogModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-400 hover:to-blue-500 text-white transition cursor-pointer shadow-sm">
@@ -164,10 +165,10 @@
         </div>
     </header>
 
-    <!-- MAIN WORKSPACE -->
+    <!-- AREA UTAMA -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
 
-        <!-- DUAL BUDGET & TALANGAN REIMBURSE -->
+        <!-- STRUKTUR ANGGARAN & REIMBURSE TALANGAN -->
         <section id="budgetSection" aria-label="Anggaran dan Reimburse Talangan" class="space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -182,7 +183,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Deposit BBM (Per Jenis & Liter) - 5 cols -->
+                <!-- Deposit BBM (Per Jenis & Liter) - 5 kolom -->
                 <div class="lg:col-span-5 bg-white rounded-2xl border border-indigo-200/90 shadow-card overflow-hidden flex flex-col justify-between">
                     <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500"></div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
@@ -215,7 +216,7 @@
                                 </div>
                             </div>
 
-                            <!-- Per-Fuel Deposit Breakdown Grid -->
+                            <!-- Rincian Deposit per Jenis BBM -->
                             <div id="depositFuelBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                         </div>
 
@@ -228,7 +229,7 @@
                     </div>
                 </div>
 
-                <!-- Dana Operasional SPBU - 4 cols -->
+                <!-- Dana Operasional SPBU - 4 kolom -->
                 <div class="lg:col-span-4 bg-white rounded-2xl border border-emerald-200/90 shadow-card overflow-hidden flex flex-col justify-between">
                     <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
@@ -277,7 +278,7 @@
                     </div>
                 </div>
 
-                <!-- Talangan & Reimburse - 3 cols -->
+                <!-- Talangan & Reimburse - 3 kolom -->
                 <div class="lg:col-span-3 bg-white rounded-2xl border border-amber-200/90 shadow-card overflow-hidden flex flex-col justify-between">
                     <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500"></div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
@@ -324,7 +325,7 @@
             </div>
         </section>
 
-        <!-- SUMMARY KPI & FLEET CARDS -->
+        <!-- RINGKASAN KPI & KARTU ARMADA -->
         <section id="fleetSection" aria-label="Ringkasan Konsumsi dan Armada" class="space-y-4">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <div class="bg-gradient-to-br from-white via-white to-blue-50/70 rounded-2xl border border-blue-200/80 shadow-card px-4 py-3.5 flex items-start justify-between gap-2.5">
@@ -389,7 +390,7 @@
             <div id="fleetCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- CHARTS SECTION (SYMMETRIC 12-COL GRID) -->
+        <!-- ANALITIK & GRAFIK -->
         <section id="analyticsSection" aria-label="Analitik dan Grafik BBM" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -409,7 +410,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Row 1: Daily Trend Full Width -->
                 <div class="lg:col-span-12 bg-white rounded-2xl border border-slate-200/90 shadow-card p-5">
                     <div class="flex items-center justify-between mb-3">
                         <div>
@@ -423,7 +423,6 @@
                     </div>
                 </div>
 
-                <!-- Row 2: 3 Proportional Donuts (4 + 4 + 4) -->
                 <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-card p-5">
                     <div class="flex items-center justify-between mb-3">
                         <div>
@@ -463,7 +462,6 @@
                     </div>
                 </div>
 
-                <!-- Row 3: Fuel Type Breakdown & Unit Daily Average (6 + 6) -->
                 <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-card p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -495,7 +493,7 @@
             </div>
         </section>
 
-        <!-- TRANSACTION & REIMBURSE LEDGER -->
+        <!-- RIWAYAT TRANSAKSI & TALANGAN REIMBURSE -->
         <section id="ledgerSection" aria-label="Riwayat Transaksi dan Talangan Reimburse" class="bg-white rounded-2xl border border-slate-200/90 shadow-card p-5 sm:p-6 space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <div class="flex flex-wrap items-center gap-2">
@@ -629,7 +627,7 @@
         </section>
     </main>
 
-    <!-- FOOTER WITH LOGO & CREATOR CREDIT (SEAMLESS BOTTOM PADDING FOR MOBILE NAV) -->
+    <!-- FOOTER DENGAN LOGO & KREDIT PEMBUAT -->
     <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 pt-6 pb-24 md:pb-6 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-3 text-center sm:text-left">
@@ -658,7 +656,7 @@
         </div>
     </footer>
 
-    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <!-- BILAH NAVIGASI BAWAH HP -->
     <nav aria-label="Navigasi Cepat HP" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex items-center justify-around shadow-float">
         <button type="button" onclick="scrollToSection('topSection')" class="flex flex-col items-center justify-center gap-0.5 py-1 px-2 text-[10px] font-bold text-indigo-300 hover:text-white cursor-pointer">
             <i data-lucide="home" class="w-4 h-4"></i>
@@ -684,7 +682,7 @@
         </button>
     </nav>
 
-    <!-- MODAL WHATSAPP REPORT (4 PERIODES) -->
+    <!-- MODAL LAPORAN WHATSAPP (4 PERIODE) -->
     <div id="waReportModal" onclick="closeWhatsAppReportModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-xl w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -763,7 +761,7 @@
         </div>
     </div>
 
-    <!-- MODAL TOP UP HISTORY -->
+    <!-- MODAL RIWAYAT TOP UP -->
     <div id="topUpHistoryModal" onclick="closeTopUpHistoryModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -794,7 +792,7 @@
         </div>
     </div>
 
-    <!-- MODAL ADMIN AUTH -->
+    <!-- MODAL OTENTIKASI ADMIN -->
     <div id="adminAuthModal" onclick="closeAdminAuthModal()" class="fixed inset-0 z-[70] hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -864,7 +862,7 @@
         </div>
     </div>
 
-    <!-- MODAL GAS CONFIG -->
+    <!-- MODAL KONFIGURASI GAS -->
     <div id="gasConfigModal" onclick="closeGasConfigModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -918,7 +916,7 @@
         </div>
     </div>
 
-    <!-- MODAL FUEL LOG (ALL INPUTS REQUIRED) -->
+    <!-- MODAL CATAT PENGISIAN BBM -->
     <div id="fuelLogModal" onclick="closeFuelLogModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-xl w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -995,7 +993,6 @@
                         </div>
                     </div>
 
-                    <!-- 1-Tap Quick Presets -->
                     <div class="flex flex-wrap items-center gap-1.5">
                         <button type="button" onclick="applyQuickFuelPreset('RUPIAH', 50000)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 cursor-pointer">Rp 50rb</button>
                         <button type="button" onclick="applyQuickFuelPreset('RUPIAH', 100000)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 cursor-pointer">Rp 100rb</button>
@@ -1068,7 +1065,7 @@
         </div>
     </div>
 
-    <!-- MODAL TOP UP (LITER PER BBM FOR DEPOSIT / RUPIAH FOR OPERASIONAL) -->
+    <!-- MODAL TOP UP DEPOSIT & OPERASIONAL -->
     <div id="topUpModal" onclick="closeTopUpModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1083,7 +1080,6 @@
             <form onsubmit="handleTopUpSubmit(event)" class="p-5 space-y-4">
                 <input type="hidden" id="topUpTypeInput" value="DEPOSIT">
 
-                <!-- Deposit Liter Fields -->
                 <div id="topUpDepositLiterFields" class="space-y-3.5">
                     <div>
                         <label for="topUpFuelTypeSelect" class="block text-xs font-bold text-slate-700 mb-1">Jenis BBM Deposit <span class="text-rose-600">*</span></label>
@@ -1117,7 +1113,6 @@
                     </div>
                 </div>
 
-                <!-- Operasional Rupiah Fields -->
                 <div id="topUpOpsRupiahFields" class="hidden">
                     <label for="topUpAmountInput" class="block text-xs font-bold text-slate-700 mb-1">Nominal Kas Masuk (Rp) <span class="text-rose-600">*</span></label>
                     <div class="relative">
@@ -1148,7 +1143,7 @@
         </div>
     </div>
 
-    <!-- MODAL REIMBURSE -->
+    <!-- MODAL REIMBURSE TALANGAN -->
     <div id="reimburseModal" onclick="closeReimburseModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-float overflow-hidden my-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1219,7 +1214,7 @@
         </div>
     </div>
 
-    <!-- MODAL NEW UNIT -->
+    <!-- MODAL TAMBAH UNIT -->
     <div id="newUnitModal" onclick="closeNewUnitModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-float overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1255,7 +1250,7 @@
         </div>
     </div>
 
-    <!-- MODAL FUEL PRICES -->
+    <!-- MODAL MASTER HARGA BBM -->
     <div id="fuelPricesModal" onclick="closeFuelPricesModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-float overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -1294,12 +1289,12 @@
         </div>
     </div>
 
-    <!-- MODAL VOID TRANSACTION -->
+    <!-- MODAL HAPUS / VOID TRANSAKSI -->
     <div id="voidTxModal" onclick="closeVoidTxModal()" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-float overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-extrabold text-slate-900">Batalkan Transaksi (Void)</h3>
+                    <h3 class="text-base font-extrabold text-slate-900">Hapus / Batalkan Transaksi (Void)</h3>
                     <p id="voidTxSummaryLabel" class="text-xs text-slate-500 mt-0.5">-</p>
                 </div>
                 <button type="button" onclick="closeVoidTxModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -1317,14 +1312,14 @@
                         Batal
                     </button>
                     <button type="submit" id="voidTxSubmitBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">
-                        Konfirmasi Void
+                        Hapus / Void Transaksi
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL LIGHTBOX -->
+    <!-- MODAL LIGHTBOX FOTO BUKTI -->
     <div id="lightboxModal" onclick="closeLightboxModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-float overflow-hidden">
             <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
@@ -1357,7 +1352,7 @@
 
     <script>
         /* =====================================================================
-           NAVIGATION HELPER
+           NAVIGASI HALAMAN
            ===================================================================== */
         function scrollToSection(id) {
             const el = document.getElementById(id);
@@ -1365,7 +1360,7 @@
         }
 
         /* =====================================================================
-           ADMIN ROLE & PIN GUARD
+           ROLE ADMIN & PROTEKSI PIN
            ===================================================================== */
         const ADMIN_PIN_KEY = 'fueltrack_admin_pin_v1';
         const ADMIN_NAME_KEY = 'fueltrack_admin_name_v1';
@@ -1510,7 +1505,7 @@
         }
 
         /* =====================================================================
-           CONFIG, FUEL PRICES & GOOGLE APPS SCRIPT (/exec)
+           KONFIGURASI, HARGA BBM & SINKRONISASI GOOGLE APPS SCRIPT (/exec)
            ===================================================================== */
         const STORAGE_KEY = 'fueltrack_enterprise_bbm_id_v2';
         const GAS_URL_KEY = 'fueltrack_gas_webapp_url_v1';
@@ -1762,7 +1757,7 @@
         }
 
         /* =====================================================================
-           GOOGLE APPS SCRIPT SYNC (GET & POST)
+           SINKRONISASI GOOGLE APPS SCRIPT (GET & POST)
            ===================================================================== */
         function updateConnectionUi() {
             const badgeBtn = document.getElementById('connectionBadgeBtn');
@@ -2094,7 +2089,7 @@
         }
 
         /* =====================================================================
-           FUEL PRICES MANAGEMENT
+           PENGELOLAAN HARGA MASTER BBM
            ===================================================================== */
         function renderFuelTypeSelectOptions(selectedValue = '') {
             const sel = document.getElementById('modalFuelTypeSelect');
@@ -2212,7 +2207,7 @@
         }
 
         /* =====================================================================
-           FORMATTERS & PERIOD FILTERING
+           FORMATTER & FILTER PERIODE
            ===================================================================== */
         function formatRupiah(num) {
             const n = Number(num) || 0;
@@ -2315,7 +2310,7 @@
         }
 
         /* =====================================================================
-           PER-FUEL LITER DEPOSIT & TALANGAN ENGINE
+           PERHITUNGAN DEPOSIT LITER PER BBM & TALANGAN
            ===================================================================== */
         function computeGlobalBudgets() {
             const fuelKeys = Object.keys(fuelPrices);
@@ -2466,7 +2461,7 @@
         }
 
         /* =====================================================================
-           RENDERING ENGINE
+           RENDER KOMPONEN DASHBOARD
            ===================================================================== */
         function renderAll() {
             updateConnectionUi();
@@ -2714,7 +2709,7 @@
         }
 
         /* =====================================================================
-           LEDGER TABS: TRANSACTIONS & TALANGAN REIMBURSE
+           TAB RIWAYAT TRANSAKSI & TALANGAN REIMBURSE
            ===================================================================== */
         function switchLedgerTab(tab) {
             activeLedgerTab = tab;
@@ -2829,7 +2824,7 @@
                            </button>`
                         : '';
 
-                    const voidBtn = `<button type="button" onclick="runAdminGuardedAction(() => openVoidTxModal('${tx.id}'), 'Membatalkan Transaksi')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer" title="Batalkan transaksi">Void</button>`;
+                    const voidBtn = `<button type="button" onclick="runAdminGuardedAction(() => openVoidTxModal('${tx.id}'), 'Menghapus / Membatalkan Transaksi')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer" title="Hapus / batalkan transaksi (Admin)"><i data-lucide="lock" data-admin-lock="true" class="w-2.5 h-2.5 text-rose-500"></i><span>Hapus</span></button>`;
 
                     const odoStr = (tx.odometer !== '' && tx.odometer !== null && tx.odometer !== undefined && Number(tx.odometer) > 0)
                         ? `${Number(tx.odometer).toLocaleString('id-ID')} km`
@@ -2920,7 +2915,7 @@
         }
 
         /* =====================================================================
-           WHATSAPP REPORT MODAL (4 PERIOD MODES)
+           MODAL LAPORAN WHATSAPP (4 PERIODE)
            ===================================================================== */
         function openWhatsAppReportModal() {
             const todayStr = new Date().toISOString().split('T')[0];
@@ -3083,7 +3078,7 @@
         }
 
         /* =====================================================================
-           TOP UP HISTORY MODAL
+           MODAL RIWAYAT TOP UP
            ===================================================================== */
         function openTopUpHistoryModal() {
             const tbody = document.getElementById('topUpHistoryTableBody');
@@ -3119,7 +3114,7 @@
         }
 
         /* =====================================================================
-           MODAL 1: FUEL LOG FORM, QUOTA CHECK, ODOMETER CHECK & PHOTO UPLOAD
+           MODAL PENCATATAN PENGISIAN BBM & FOTO BUKTI
            ===================================================================== */
         function openFuelLogModal(preselectedUnitId = '') {
             const activeUnits = state.units.filter(u => u.active !== false);
@@ -3533,7 +3528,7 @@
         }
 
         /* =====================================================================
-           MODAL 2: TOP UP DEPOSIT (PER BBM LITER) / KAS OPERASIONAL (RUPIAH)
+           MODAL TOP UP DEPOSIT & KAS OPERASIONAL
            ===================================================================== */
         function openTopUpModal(type) {
             document.getElementById('topUpTypeInput').value = type;
@@ -3672,7 +3667,7 @@
         }
 
         /* =====================================================================
-           MODAL 3: REIMBURSE TALANGAN KE OPERASIONAL (ADMIN)
+           MODAL REIMBURSE TALANGAN
            ===================================================================== */
         function openReimburseModal(focusTxId = '') {
             const b = computeGlobalBudgets();
@@ -3857,7 +3852,7 @@
         }
 
         /* =====================================================================
-           MODAL 4: ADD UNIT, MODAL 5: VOID TX & MODAL 6: LIGHTBOX
+           TAMBAH UNIT, HAPUS/VOID TRANSAKSI & LIGHTBOX FOTO
            ===================================================================== */
         function openNewUnitModal() {
             document.getElementById('newUnitNameInput').value = '';
@@ -4019,7 +4014,7 @@
         }
 
         /* =====================================================================
-           EXPORT CSV
+           EXPORT CSV & EXPORT PDF SIAP CETAK
            ===================================================================== */
         function exportTransactionsCsv() {
             const periodTxs = getFilteredTransactions();
@@ -4053,9 +4048,6 @@
             showToast('File CSV rekap transaksi berhasil diunduh.', 'success');
         }
 
-        /* =====================================================================
-           EXPORT PDF (PRINT-READY EXECUTIVE REPORT WITH TMLEnergy HEADER)
-           ===================================================================== */
         function exportTransactionsPdf() {
             const periodTxs = getFilteredTransactions();
             const bounds = getPeriodBounds();
@@ -4260,7 +4252,7 @@
         }
 
         /* =====================================================================
-           CHARTS (DAILY TREND, SOURCE, UNIT, FUEL TYPE & UNIT DAILY AVG)
+           GRAFIK ANALITIK (CHART.JS)
            ===================================================================== */
         function setTrendMetric(m) {
             trendMetric = m;
@@ -4552,7 +4544,7 @@
         }
 
         /* =====================================================================
-           INITIALIZATION
+           INISIALISASI APLIKASI
            ===================================================================== */
         window.addEventListener('online', () => {
             if (isGasConnected() && retryQueue.length > 0) {
